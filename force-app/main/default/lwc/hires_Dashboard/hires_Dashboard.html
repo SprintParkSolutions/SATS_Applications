@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Hires" icon-name="action:new_person_account">
+    <div class="slds-p-around_medium">
+    <div class="slds-grid slds-wrap slds-grid_align-spread">
+    <div class="slds-col slds-size_1-of-2">
+    <lightning-combobox
+        name="filter"
+        label="Select Filter"
+        value={filter}
+        options={filterOptions}
+        onchange={handleFilterChange}>
+    </lightning-combobox>
+    </div>
+
+    <template if:true={isMonthly}>
+        <div class="slds-col slds-size_1-of-2">
+        <lightning-combobox
+            name="month"
+            label="Select Month"
+            value={selectedValue}
+            options={monthOptions}
+            onchange={handleSelectedValueChange}>
+        </lightning-combobox>
+    </div>
+    </template>
+
+    <template if:true={isYearly}>
+        <div class="slds-col slds-size_1-of-2">
+        <lightning-combobox
+            name="year"
+            label="Select Year"
+            value={selectedValue}
+            options={yearOptions}
+            onchange={handleSelectedValueChange}>
+        </lightning-combobox>
+        </div>
+    </template>
+    </div>
+    <lightning-button label="Get Hires" onclick={handleGetPlacements}></lightning-button>
+
+    <div class="slds-m-around_medium">
+        <canvas class="barChart" lwc:dom="manual"></canvas>
+    </div>
+</div>
+</lightning-card>
+</template>

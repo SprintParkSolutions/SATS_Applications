@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Job Metrics">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-wrap slds-grid_align-spread">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        name="calendarFilter"
+                        label="Filter by"
+                        value={calendarFilter}
+                        placeholder="Select a filter"
+                        options={calendarOptions}
+                        onchange={handleCalendarChange}>
+                    </lightning-combobox>
+                </div>
+                <template if:true={isMonthlyOrYearly}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            name="valueFilter"
+                            label="Select Value"
+                            value={selectedValue}
+                            placeholder="Select a value"
+                            options={options}
+                            onchange={handleValueChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <template if:true={isCustom}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="date" label="Custom Start Date" value={customStartDate} onchange={handleCustomStartDateChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="date" label="Custom End Date" value={customEndDate} onchange={handleCustomEndDateChange}></lightning-input>
+                    </div>
+                </template>
+                
+            </div>
+        </div>
+        
+        <!--<div class="slds-m-around_medium">
+            <lightning-input type="date" label="Start Date" onchange={handleStartDateChange}></lightning-input>
+            <lightning-input type="date" label="End Date" onchange={handleEndDateChange}></lightning-input>
+            <lightning-button label="Filter" onclick={handleFilter}></lightning-button>
+        </div>-->
+        <template if:true={showChart}>
+            <div class="slds-m-around_medium">
+                <canvas lwc:dom="manual" class="pie-chart"></canvas>
+            </div>
+        </template>
+    
+        <template if:false={showChart}>
+            <div class="slds-text-align_center slds-m-top_medium">
+                No Data Available
+            </div>
+        </template>
+
+        <!-- <template if:true={showChart}>
+        <div class="slds-m-around_medium">
+            <canvas lwc:dom="manual" class="pie-chart"></canvas>
+        </div>
+    </template>
+    <template if:false={showChart}>
+        No Data
+    </template> -->
+    </lightning-card>
+</template>

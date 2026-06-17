@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Placement Hires Count">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-wrap slds-grid_align-spread">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        name="calendarFilter"
+                        label="Filter by"
+                        value={calendarFilter}
+                        placeholder="Select a filter"
+                        options={calendarOptions}
+                        onchange={handleCalendarChange}>
+                    </lightning-combobox>
+                </div>
+                <template if:true={isMonthlyOrYearly}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            name="valueFilter"
+                            label="Select Value"
+                            value={selectedValue}
+                            placeholder="Select a value"
+                            options={options}
+                            onchange={handleValueChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <template if:true={isCustom}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="date" label="Custom Start Date" value={customStartDate} onchange={handleCustomStartDateChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="date" label="Custom End Date" value={customEndDate} onchange={handleCustomEndDateChange}></lightning-input>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <div class="chart-container">
+                <canvas lwc:dom="manual" class="pie-chart"></canvas>
+        </div>
+        </lightning-card>
+</template>
